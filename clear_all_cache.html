@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear All Cache</title>
+</head>
+<body>
+    <h1>Clearing all cache...</h1>
+    <script>
+        // Clear all verb cache
+        localStorage.removeItem('additionalVerbs');
+        localStorage.removeItem('englishLearningCache');
+        localStorage.removeItem('wordListCache');
+        
+        // Clear everything except favorites and learned
+        const favorites = localStorage.getItem('favorites');
+        const learned = localStorage.getItem('learned');
+        const darkMode = localStorage.getItem('darkMode');
+        
+        localStorage.clear();
+        
+        // Restore important data
+        if (favorites) localStorage.setItem('favorites', favorites);
+        if (learned) localStorage.setItem('learned', learned);
+        if (darkMode) localStorage.setItem('darkMode', darkMode);
+        
+        console.log('All cache cleared!');
+        alert('All cache cleared! Now refresh the main app.');
+        window.location.href = 'index.html';
+    </script>
+</body>
+</html>
